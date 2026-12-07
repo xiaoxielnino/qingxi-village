@@ -1,0 +1,593 @@
+{
+  "name": "青溪 · 江南河谷村庄",
+  "seed": 20261011,
+  "units": "meters",
+  "coordinates": "Y-up",
+  "model": "/models/village.glb",
+  "stats": {
+    "bytes": 65650832,
+    "nodes": 123,
+    "meshes": 59,
+    "primitives": 246,
+    "triangles": 873263
+  },
+  "buildings": [
+    {
+      "id": "building-001",
+      "name": "村民服务中心",
+      "groupId": "daoxiang",
+      "category": "public-service",
+      "position": [
+        -35.585086822509766,
+        1.441836953163147,
+        26.0
+      ],
+      "anchorNode": "building-001-anchor",
+      "households": 0
+    },
+    {
+      "id": "building-002",
+      "name": "民居 02",
+      "groupId": "daoxiang",
+      "category": "residential",
+      "position": [
+        -33.86568832397461,
+        0.9332904815673828,
+        48.0
+      ],
+      "anchorNode": "building-002-anchor",
+      "households": 3
+    },
+    {
+      "id": "building-003",
+      "name": "民居 03",
+      "groupId": "daoxiang",
+      "category": "residential",
+      "position": [
+        -48.79523468017578,
+        1.2690738439559937,
+        43.0
+      ],
+      "anchorNode": "building-003-anchor",
+      "households": 1
+    },
+    {
+      "id": "building-004",
+      "name": "民居 04",
+      "groupId": "daoxiang",
+      "category": "residential",
+      "position": [
+        -54.39525604248047,
+        1.7044614553451538,
+        24.0
+      ],
+      "anchorNode": "building-004-anchor",
+      "households": 2
+    },
+    {
+      "id": "building-005",
+      "name": "民居 05",
+      "groupId": "daoxiang",
+      "category": "residential",
+      "position": [
+        -38.5418815612793,
+        1.1941237449645996,
+        37.0
+      ],
+      "anchorNode": "building-005-anchor",
+      "households": 3
+    },
+    {
+      "id": "building-006",
+      "name": "民居 06",
+      "groupId": "qingping",
+      "category": "residential",
+      "position": [
+        -24.903108596801758,
+        1.1673332452774048,
+        -23.0
+      ],
+      "anchorNode": "building-006-anchor",
+      "households": 1
+    },
+    {
+      "id": "building-007",
+      "name": "民居 07",
+      "groupId": "qingping",
+      "category": "residential",
+      "position": [
+        -35.37699508666992,
+        1.3844492435455322,
+        -31.0
+      ],
+      "anchorNode": "building-007-anchor",
+      "households": 2
+    },
+    {
+      "id": "building-008",
+      "name": "民居 08",
+      "groupId": "qingping",
+      "category": "residential",
+      "position": [
+        -18.92786979675293,
+        1.1963876485824585,
+        -35.0
+      ],
+      "anchorNode": "building-008-anchor",
+      "households": 3
+    },
+    {
+      "id": "building-009",
+      "name": "民居 09",
+      "groupId": "qingping",
+      "category": "residential",
+      "position": [
+        -50.14805603027344,
+        1.679886817932129,
+        -22.0
+      ],
+      "anchorNode": "building-009-anchor",
+      "households": 1
+    },
+    {
+      "id": "building-010",
+      "name": "民居 10",
+      "groupId": "zhulin",
+      "category": "residential",
+      "position": [
+        -22.930917739868164,
+        1.204545497894287,
+        -71.0
+      ],
+      "anchorNode": "building-010-anchor",
+      "households": 2
+    },
+    {
+      "id": "building-011",
+      "name": "民居 11",
+      "groupId": "zhulin",
+      "category": "residential",
+      "position": [
+        -36.904754638671875,
+        1.1885899305343628,
+        -79.0
+      ],
+      "anchorNode": "building-011-anchor",
+      "households": 3
+    },
+    {
+      "id": "building-012",
+      "name": "民居 12",
+      "groupId": "zhulin",
+      "category": "residential",
+      "position": [
+        -49.6116943359375,
+        1.4911000728607178,
+        -87.0
+      ],
+      "anchorNode": "building-012-anchor",
+      "households": 1
+    },
+    {
+      "id": "building-013",
+      "name": "民居 13",
+      "groupId": "zhulin",
+      "category": "residential",
+      "position": [
+        -24.45578384399414,
+        1.1099473237991333,
+        -85.0
+      ],
+      "anchorNode": "building-013-anchor",
+      "households": 2
+    },
+    {
+      "id": "building-014",
+      "name": "民居 14",
+      "groupId": "daoxiang",
+      "category": "residential",
+      "position": [
+        -66.06989288330078,
+        2.298501968383789,
+        47.0
+      ],
+      "anchorNode": "building-014-anchor",
+      "households": 3
+    },
+    {
+      "id": "building-015",
+      "name": "民居 15",
+      "groupId": "daoxiang",
+      "category": "residential",
+      "position": [
+        -63.68401336669922,
+        1.9226081371307373,
+        35.0
+      ],
+      "anchorNode": "building-015-anchor",
+      "households": 1
+    },
+    {
+      "id": "building-016",
+      "name": "民居 16",
+      "groupId": "yunxi",
+      "category": "residential",
+      "position": [
+        21.800518035888672,
+        1.1624349355697632,
+        55.0
+      ],
+      "anchorNode": "building-016-anchor",
+      "households": 2
+    },
+    {
+      "id": "building-017",
+      "name": "民居 17",
+      "groupId": "daoxiang",
+      "category": "residential",
+      "position": [
+        34.759117126464844,
+        1.147932529449463,
+        49.0
+      ],
+      "anchorNode": "building-017-anchor",
+      "households": 3
+    },
+    {
+      "id": "building-018",
+      "name": "民居 18",
+      "groupId": "daoxiang",
+      "category": "residential",
+      "position": [
+        46.428924560546875,
+        1.6127893924713135,
+        42.0
+      ],
+      "anchorNode": "building-018-anchor",
+      "households": 1
+    },
+    {
+      "id": "building-019",
+      "name": "民居 19",
+      "groupId": "daoxiang",
+      "category": "residential",
+      "position": [
+        19.352346420288086,
+        1.2145448923110962,
+        34.0
+      ],
+      "anchorNode": "building-019-anchor",
+      "households": 2
+    },
+    {
+      "id": "building-020",
+      "name": "民居 20",
+      "groupId": "qingping",
+      "category": "residential",
+      "position": [
+        32.88224411010742,
+        1.1082385778427124,
+        -5.0
+      ],
+      "anchorNode": "building-020-anchor",
+      "households": 3
+    },
+    {
+      "id": "building-021",
+      "name": "民居 21",
+      "groupId": "qingping",
+      "category": "residential",
+      "position": [
+        49.28644561767578,
+        1.2101209163665771,
+        -13.0
+      ],
+      "anchorNode": "building-021-anchor",
+      "households": 1
+    },
+    {
+      "id": "building-022",
+      "name": "民居 22",
+      "groupId": "qingping",
+      "category": "residential",
+      "position": [
+        59.88224411010742,
+        1.9037320613861084,
+        -5.0
+      ],
+      "anchorNode": "building-022-anchor",
+      "households": 2
+    },
+    {
+      "id": "building-023",
+      "name": "民居 23",
+      "groupId": "qingping",
+      "category": "residential",
+      "position": [
+        35.4471321105957,
+        0.8777966499328613,
+        -17.0
+      ],
+      "anchorNode": "building-023-anchor",
+      "households": 3
+    },
+    {
+      "id": "building-024",
+      "name": "民居 24",
+      "groupId": "zhulin",
+      "category": "residential",
+      "position": [
+        32.342674255371094,
+        1.5053555965423584,
+        -58.0
+      ],
+      "anchorNode": "building-024-anchor",
+      "households": 1
+    },
+    {
+      "id": "building-025",
+      "name": "民居 25",
+      "groupId": "zhulin",
+      "category": "residential",
+      "position": [
+        44.08297348022461,
+        1.5987695455551147,
+        -66.0
+      ],
+      "anchorNode": "building-025-anchor",
+      "households": 2
+    },
+    {
+      "id": "building-026",
+      "name": "民居 26",
+      "groupId": "zhulin",
+      "category": "residential",
+      "position": [
+        57.92647933959961,
+        2.045443534851074,
+        -60.0
+      ],
+      "anchorNode": "building-026-anchor",
+      "households": 3
+    },
+    {
+      "id": "building-027",
+      "name": "民居 27",
+      "groupId": "zhulin",
+      "category": "residential",
+      "position": [
+        27.852073669433594,
+        1.1505026817321777,
+        -73.0
+      ],
+      "anchorNode": "building-027-anchor",
+      "households": 1
+    },
+    {
+      "id": "building-028",
+      "name": "民居 28",
+      "groupId": "zhulin",
+      "category": "residential",
+      "position": [
+        55.95711898803711,
+        1.8386459350585938,
+        -76.0
+      ],
+      "anchorNode": "building-028-anchor",
+      "households": 2
+    },
+    {
+      "id": "building-029",
+      "name": "民居 29",
+      "groupId": "qingping",
+      "category": "residential",
+      "position": [
+        -62.522953033447266,
+        3.13765549659729,
+        -30.0
+      ],
+      "anchorNode": "building-029-anchor",
+      "households": 3
+    },
+    {
+      "id": "building-030",
+      "name": "民居 30",
+      "groupId": "qingping",
+      "category": "residential",
+      "position": [
+        75.93264770507812,
+        3.2926018238067627,
+        -12.0
+      ],
+      "anchorNode": "building-030-anchor",
+      "households": 1
+    },
+    {
+      "id": "building-031",
+      "name": "民居 31",
+      "groupId": "zhulin",
+      "category": "residential",
+      "position": [
+        -63.79823303222656,
+        2.953054904937744,
+        -78.0
+      ],
+      "anchorNode": "building-031-anchor",
+      "households": 2
+    },
+    {
+      "id": "building-032",
+      "name": "民居 32",
+      "groupId": "zhulin",
+      "category": "residential",
+      "position": [
+        69.0025863647461,
+        2.9744837284088135,
+        -67.0
+      ],
+      "anchorNode": "building-032-anchor",
+      "households": 3
+    }
+  ],
+  "views": {
+    "overview": {
+      "position": [
+        75.0,
+        198.0,
+        218.0
+      ],
+      "target": [
+        0,
+        2,
+        -12
+      ],
+      "type": "orthographic",
+      "horizontalSpan": 300
+    },
+    "top": {
+      "position": [
+        0,
+        250,
+        1
+      ],
+      "target": [
+        0,
+        0,
+        0
+      ],
+      "type": "orthographic",
+      "horizontalSpan": 252
+    }
+  },
+  "presentation": {
+    "background": "#e2eff0",
+    "fog": {
+      "near": 220,
+      "far": 580
+    },
+    "ambientIntensity": 0.85,
+    "sunIntensity": 3.2
+  },
+  "notes": [
+    "GLB contains geometry and PBR colors; add lights in the web viewer.",
+    "Blender compositor mist and render backdrop are not included in GLB.",
+    "Building extras live on parent nodes; walk up from picked meshes."
+  ],
+  "refinement": {
+    "sampleBuildings": [
+      "building-002",
+      "building-003",
+      "building-016"
+    ],
+    "scope": "whole-village",
+    "buildings": [
+      "building-001",
+      "building-002",
+      "building-003",
+      "building-004",
+      "building-005",
+      "building-006",
+      "building-007",
+      "building-008",
+      "building-009",
+      "building-010",
+      "building-011",
+      "building-012",
+      "building-013",
+      "building-014",
+      "building-015",
+      "building-016",
+      "building-017",
+      "building-018",
+      "building-019",
+      "building-020",
+      "building-021",
+      "building-022",
+      "building-023",
+      "building-024",
+      "building-025",
+      "building-026",
+      "building-027",
+      "building-028",
+      "building-029",
+      "building-030",
+      "building-031",
+      "building-032"
+    ],
+    "bridges": [
+      -53,
+      18,
+      77
+    ],
+    "extentBlender": [
+      -110,
+      -129,
+      110,
+      129
+    ],
+    "sourceSha256": "4162b9d5da29191bec5d54229eba0889cec2662ac11d0e46436722500330b2cd",
+    "seed": 20261013,
+    "woodlandSeed": 20261014,
+    "woodlandTrees": 429,
+    "source": "assets/village/village-refined.blend",
+    "atmosphereSeed": 20261015,
+    "surfaceSeed": 20261016,
+    "mountainPass": 2,
+    "detailSeed": 20261018,
+    "riverSample": {
+      "buildings": [
+        "building-002",
+        "building-003",
+        "building-005",
+        "building-016",
+        "building-017"
+      ],
+      "extentBlender": [
+        -67,
+        -80,
+        57,
+        -24
+      ],
+      "seed": 20261019,
+      "stage": "visual-sample"
+    },
+    "alignment": {
+      "seed": 20261020,
+      "scope": "whole-village",
+      "buildings": [
+        "building-001",
+        "building-002",
+        "building-003",
+        "building-004",
+        "building-005",
+        "building-006",
+        "building-007",
+        "building-008",
+        "building-009",
+        "building-010",
+        "building-011",
+        "building-012",
+        "building-013",
+        "building-014",
+        "building-015",
+        "building-016",
+        "building-017",
+        "building-018",
+        "building-019",
+        "building-020",
+        "building-021",
+        "building-022",
+        "building-023",
+        "building-024",
+        "building-025",
+        "building-026",
+        "building-027",
+        "building-028",
+        "building-029",
+        "building-030",
+        "building-031",
+        "building-032"
+      ]
+    }
+  }
+}
