@@ -48,7 +48,7 @@ export const VillageScene = forwardRef<VillageSceneHandle, VillageSceneProps>(
   const sceneInitialized = useRef(false);
   
   // Camera and controls refs for external control
-  const cameraRef = useRef<InstanceType<typeof import("three").OrthographicCamera> | null>(null);
+  const cameraRef = useRef<InstanceType<typeof import("three").PerspectiveCamera> | null>(null);
   const controlsRef = useRef<InstanceType<typeof import("three/addons/controls/OrbitControls.js").OrbitControls> | null>(null);
   const viewMetadataRef = useRef<Record<string, { position: number[]; target: number[] }> | null>(null);
   
@@ -91,12 +91,22 @@ export const VillageScene = forwardRef<VillageSceneHandle, VillageSceneProps>(
     },
     zoom: (direction: "in" | "out") => {
       if (!cameraRef.current || !controlsRef.current) return;
-      const factor = direction === "in" ? 0.8 : 1.25;
+      const factor = direction === "in" ? 0.85 : 1.18;
       
-      // For orthographic camera, adjust zoom
-      cameraRef.current.zoom *= factor;
-      cameraRef.current.updateProjectionMatrix();
-      controlsRef.current.update();
+      // For perspective camera, move camera along view direction
+      const camera = cameraRef.current;
+      const controls = controlsRef.current;
+      const target = controls.target;
+      
+      const dx = camera.position.x - target.x;
+      const dy = camera.position.y - target.y;
+      const dz = camera.position.z - target.z;
+      
+      camera.position.x = target.x + dx * factor;
+      camera.position.y = target.y + dy * factor;
+      camera.position.z = target.z + dz * factor;
+      
+      controls.update();
     },
     resetView: () => {
       if (!cameraRef.current || !controlsRef.current || !viewMetadataRef.current) return;
@@ -104,8 +114,6 @@ export const VillageScene = forwardRef<VillageSceneHandle, VillageSceneProps>(
       if (!overview) return;
       
       cameraRef.current.position.set(overview.position[0], overview.position[1], overview.position[2]);
-      cameraRef.current.zoom = 1;
-      cameraRef.current.updateProjectionMatrix();
       controlsRef.current.target.set(overview.target[0], overview.target[1], overview.target[2]);
       controlsRef.current.update();
     },
@@ -115,17 +123,14 @@ export const VillageScene = forwardRef<VillageSceneHandle, VillageSceneProps>(
       // Move camera target to the position
       controlsRef.current.target.set(position[0], position[1], position[2]);
       
-      // Position camera at an offset for a good view
-      const offset = { x: 30, y: 60, z: 50 };
+      // Position camera at an offset for a good view (closer for perspective)
+      const offset = { x: 25, y: 40, z: 35 };
       cameraRef.current.position.set(
         position[0] + offset.x,
         position[1] + offset.y,
         position[2] + offset.z
       );
       
-      // Zoom in
-      cameraRef.current.zoom = 1.5;
-      cameraRef.current.updateProjectionMatrix();
       controlsRef.current.update();
     },
   }));
@@ -152,7 +157,10 @@ export const VillageScene = forwardRef<VillageSceneHandle, VillageSceneProps>(
       const { OrbitControls } = await import("three/addons/controls/OrbitControls.js");
 
       // Load metadata first - use basePath for GitHub Pages compatibility
-      const basePath = process.env.NODE_ENV === "production" ? "/qingxi-village" : "";
+      // On Vercel, basePath is empty; on GitHub Pages it's /qingxi-village
+      const basePath = typeof window !== "undefined" && window.location.pathname.startsWith("/qingxi-village") 
+        ? "/qingxi-village" 
+        : "";
       setLoadingProgress({ phase: "metadata", percent: 5, loaded: 0, total: 0 });
       
       const metadataResponse = await fetch(`${basePath}/models/village.metadata.json`);
@@ -167,27 +175,39 @@ export const VillageScene = forwardRef<VillageSceneHandle, VillageSceneProps>(
       const scene = new THREE.Scene();
       scene.background = new THREE.Color(metadata.presentation?.background || "#e2eff0");
 
-      // Setup camera (orthographic as per source)
+      // Setup camera (perspective for better 3D depth perception)
       const aspect = canvas.clientWidth / canvas.clientHeight;
-      const frustumSize = metadata.views?.overview?.horizontalSpan || 300;
-      const camera = new THREE.OrthographicCamera(
-        -frustumSize * aspect / 2,
-        frustumSize * aspect / 2,
-        frustumSize / 2,
-        -frustumSize / 2,
-        0.1,
-        1000
+      const camera = new THREE.PerspectiveCamera(
+        45, // FOV - moderate angle for good depth without distortion
+        aspect,
+        1,
+        2000
       );
       
+      // Adjust initial position for perspective view (closer and lower for better depth)
       const overviewPos = metadata.views?.overview?.position || [75, 198, 218];
       const overviewTarget = metadata.views?.overview?.target || [0, 2, -12];
-      camera.position.set(overviewPos[0], overviewPos[1], overviewPos[2]);
+      // Scale down position for perspective (closer view)
+      camera.position.set(
+        overviewPos[0] * 0.6,
+        overviewPos[1] * 0.5,
+        overviewPos[2] * 0.6
+      );
       
-      // Store view metadata for camera controls
+      // Store view metadata for camera controls (scaled for perspective)
       viewMetadataRef.current = {
-        overview: { position: overviewPos, target: overviewTarget },
-        top: { position: metadata.views?.top?.position || [0, 300, 0], target: metadata.views?.top?.target || [0, 0, 0] },
-        oblique: { position: metadata.views?.oblique?.position || [150, 150, 150], target: metadata.views?.oblique?.target || [0, 0, 0] },
+        overview: { 
+          position: [overviewPos[0] * 0.6, overviewPos[1] * 0.5, overviewPos[2] * 0.6], 
+          target: overviewTarget 
+        },
+        top: { 
+          position: [0, 180, 20],
+          target: [0, 0, 0] 
+        },
+        oblique: { 
+          position: [100, 80, 100], 
+          target: [0, 0, 0] 
+        },
       };
 
       // Setup renderer
@@ -224,12 +244,12 @@ export const VillageScene = forwardRef<VillageSceneHandle, VillageSceneProps>(
       directionalLight.position.set(50, 100, 50);
       scene.add(directionalLight);
 
-      // Setup fog
+      // Setup fog (adjusted for perspective camera - distances are from camera)
       if (metadata.presentation?.fog) {
         scene.fog = new THREE.Fog(
           metadata.presentation.background || "#e2eff0",
-          metadata.presentation.fog.near,
-          metadata.presentation.fog.far
+          80,  // Near fog starts closer for perspective
+          400  // Far fog ends sooner for perspective
         );
       }
 
@@ -330,12 +350,8 @@ export const VillageScene = forwardRef<VillageSceneHandle, VillageSceneProps>(
       const handleResize = () => {
         const width = canvas.clientWidth;
         const height = canvas.clientHeight;
-        const newAspect = width / height;
         
-        camera.left = -frustumSize * newAspect / 2;
-        camera.right = frustumSize * newAspect / 2;
-        camera.top = frustumSize / 2;
-        camera.bottom = -frustumSize / 2;
+        camera.aspect = width / height;
         camera.updateProjectionMatrix();
         
         renderer.setSize(width, height);

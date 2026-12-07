@@ -1,9 +1,15 @@
 import type { NextConfig } from "next";
 
+const isGitHubPages = process.env.DEPLOY_TARGET === "github-pages";
+
 const nextConfig: NextConfig = {
-  output: "export",
-  basePath: "/qingxi-village",
-  assetPrefix: "/qingxi-village",
+  // Static export only for GitHub Pages (API routes are excluded automatically)
+  ...(isGitHubPages && { output: "export" }),
+  
+  // basePath only needed for GitHub Pages (repo name as subpath)
+  ...(isGitHubPages && { basePath: "/qingxi-village" }),
+  ...(isGitHubPages && { assetPrefix: "/qingxi-village" }),
+  
   trailingSlash: true,
   images: {
     unoptimized: true,
