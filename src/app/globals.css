@@ -3,7 +3,7 @@
 
 @font-face {
   font-family: "Material Symbols Rounded";
-  src: url("/village/dist/assets/material-symbols-rounded.ttf") format("truetype");
+  src: url("./fonts/material-symbols-rounded.ttf") format("truetype");
   font-style: normal;
   font-weight: 400;
   font-display: block;
