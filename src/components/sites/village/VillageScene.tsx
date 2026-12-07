@@ -5,6 +5,21 @@ import { MaterialIcon } from "./MaterialIcon";
 
 type SceneState = "loading" | "ready" | "error" | "unavailable";
 
+function formatBytes(bytes: number): string {
+  if (bytes === 0) return "0 B";
+  const k = 1024;
+  const sizes = ["B", "KB", "MB", "GB"];
+  const i = Math.floor(Math.log(bytes) / Math.log(k));
+  return `${(bytes / Math.pow(k, i)).toFixed(1)} ${sizes[i]}`;
+}
+
+interface LoadingProgress {
+  phase: "init" | "metadata" | "model" | "parsing" | "done";
+  percent: number;
+  loaded: number;
+  total: number;
+}
+
 export interface VillageSceneHandle {
   setView: (view: "overview" | "top" | "oblique") => void;
   rotate: (direction: "left" | "right") => void;
@@ -24,6 +39,12 @@ export const VillageScene = forwardRef<VillageSceneHandle, VillageSceneProps>(
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const [sceneState, setSceneState] = useState<SceneState>("loading");
   const [errorMessage, setErrorMessage] = useState<string>("");
+  const [loadingProgress, setLoadingProgress] = useState<LoadingProgress>({
+    phase: "init",
+    percent: 0,
+    loaded: 0,
+    total: 0,
+  });
   const sceneInitialized = useRef(false);
   
   // Camera and controls refs for external control
@@ -132,11 +153,15 @@ export const VillageScene = forwardRef<VillageSceneHandle, VillageSceneProps>(
 
       // Load metadata first - use basePath for GitHub Pages compatibility
       const basePath = process.env.NODE_ENV === "production" ? "/qingxi-village" : "";
+      setLoadingProgress({ phase: "metadata", percent: 5, loaded: 0, total: 0 });
+      
       const metadataResponse = await fetch(`${basePath}/models/village.metadata.json`);
       if (!metadataResponse.ok) {
         throw new Error("无法加载模型元数据");
       }
       const metadata = await metadataResponse.json();
+      
+      const expectedModelSize = metadata.stats?.bytes || 65650832;
 
       // Setup scene
       const scene = new THREE.Scene();
@@ -211,22 +236,42 @@ export const VillageScene = forwardRef<VillageSceneHandle, VillageSceneProps>(
       // Check prefers-reduced-motion
       prefersReducedMotion.current = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
       
-      // Load GLB model with timeout
+      // Load GLB model with timeout and progress tracking
       const loader = new GLTFLoader();
+      setLoadingProgress({ phase: "model", percent: 10, loaded: 0, total: expectedModelSize });
       
       type GLTF = Awaited<ReturnType<typeof loader.loadAsync>>;
       const loadPromise = new Promise<GLTF>((resolve, reject) => {
         const timeoutId = setTimeout(() => {
-          reject(new Error("模型加载超时"));
-        }, 60000);
+          reject(new Error("模型加载超时（60秒）"));
+        }, 120000);
 
         loader.load(
           `${basePath}/models/village.glb`,
           (gltf) => {
             clearTimeout(timeoutId);
+            setLoadingProgress({ phase: "parsing", percent: 95, loaded: expectedModelSize, total: expectedModelSize });
             resolve(gltf);
           },
-          undefined,
+          (xhr) => {
+            if (xhr.lengthComputable) {
+              const percent = 10 + (xhr.loaded / xhr.total) * 85;
+              setLoadingProgress({
+                phase: "model",
+                percent: Math.min(95, percent),
+                loaded: xhr.loaded,
+                total: xhr.total,
+              });
+            } else {
+              const estimated = Math.min(xhr.loaded / expectedModelSize, 1);
+              setLoadingProgress({
+                phase: "model",
+                percent: 10 + estimated * 85,
+                loaded: xhr.loaded,
+                total: expectedModelSize,
+              });
+            }
+          },
           (error) => {
             clearTimeout(timeoutId);
             reject(error);
@@ -385,7 +430,27 @@ export const VillageScene = forwardRef<VillageSceneHandle, VillageSceneProps>(
               <>
                 <span className="spinner" />
                 <strong>正在加载三维村庄</strong>
-                <p>模型与统计独立加载，请稍候</p>
+                <div className="progress-container">
+                  <div 
+                    className="progress-bar" 
+                    style={{ width: `${loadingProgress.percent}%` }}
+                  />
+                </div>
+                <p className="progress-text">
+                  {loadingProgress.phase === "init" && "初始化..."}
+                  {loadingProgress.phase === "metadata" && "加载配置..."}
+                  {loadingProgress.phase === "model" && (
+                    loadingProgress.total > 0 
+                      ? `下载模型 ${formatBytes(loadingProgress.loaded)} / ${formatBytes(loadingProgress.total)}`
+                      : "下载模型..."
+                  )}
+                  {loadingProgress.phase === "parsing" && "解析场景..."}
+                </p>
+                <p className="progress-hint">
+                  {loadingProgress.phase === "model" && loadingProgress.total > 50_000_000 && 
+                    "首次加载约需 10-30 秒，取决于网络速度"
+                  }
+                </p>
               </>
             )}
             {sceneState === "error" && (
@@ -484,6 +549,34 @@ export const VillageScene = forwardRef<VillageSceneHandle, VillageSceneProps>(
           margin: 12px 0;
           font-size: 16px;
           line-height: 1.6;
+        }
+
+        .progress-container {
+          width: 100%;
+          height: 8px;
+          background: var(--border);
+          border-radius: 4px;
+          margin: 16px 0 8px;
+          overflow: hidden;
+        }
+
+        .progress-bar {
+          height: 100%;
+          background: linear-gradient(90deg, var(--accent), #4ade80);
+          border-radius: 4px;
+          transition: width 0.3s ease-out;
+        }
+
+        .progress-text {
+          font-size: 14px;
+          font-variant-numeric: tabular-nums;
+          margin: 4px 0 !important;
+        }
+
+        .progress-hint {
+          font-size: 13px;
+          opacity: 0.7;
+          margin: 4px 0 !important;
         }
 
         .scene-feedback button {
